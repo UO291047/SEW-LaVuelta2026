@@ -4,7 +4,7 @@ class Noticias{
 
     constructor(busqueda){
         this.busqueda = busqueda;
-        this.url = "https://api.thenewsapi.com/v1/news/all?api_token=3UCUUZENe0dc2LjQceHGL8U32oCyKYr2PxTNZR7N";
+        this.url = "https://api.thenewsapi.com/v1/news/all?locate=es&language=es&api_token=3UCUUZENe0dc2LjQceHGL8U32oCyKYr2PxTNZR7N";
         this.noticias = [];
     }
 
