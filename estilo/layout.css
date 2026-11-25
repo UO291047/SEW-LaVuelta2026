@@ -119,6 +119,12 @@ footer > p {
     margin: 0;
 }
 
+/*Especificidad: 003*/
+main > section > div {
+    width: 640px;
+    height: 480px;
+}
+
 /* Tabletas */
 @media (max-width: 1024px) {
     /*Especificidad: 001*/
@@ -202,5 +208,15 @@ footer > p {
     /*Especificidad: 001*/
     fieldset {
         min-width: 0;
+    }
+
+    /*Especificidad: 003*/
+    main > section > img {
+        max-width: 100%;
+    }
+
+    /*Especificidad: 003*/
+    main > section > div {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 640px */
     }
 }
