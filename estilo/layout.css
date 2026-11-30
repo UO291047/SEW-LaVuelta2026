@@ -87,7 +87,7 @@ header > button {
 
 /*Especificidad: 001*/
 search {
-    border: 0.1em solid var(--color-principal);
+    border: 0.1em solid var(--color-principal); /*ADVERTENCIA: el validador no comprueba las variables CSS; --color-principal está definida en estilo.css */
 }
 
 /*Especificidad: 002*/
@@ -172,23 +172,9 @@ main > section > div {
 /* Móviles */
 @media (max-width: 768px) {
     /*Especificidad: 002*/
-    header > button {
-        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        margin-bottom: 0.5em;
-    }
-
-    /*Especificidad: 002*/
     header > nav {
-        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
         flex-direction: column;
         align-items: center;
-    }
-
-    /*Especificidad: 011*/
-    nav.abierto {
-        display: flex;
-        flex-direction: column;
-        gap: 1em;
     }
 
     /*Especificidad: 003*/
