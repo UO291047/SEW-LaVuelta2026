@@ -87,7 +87,9 @@ header > button {
 
 /*Especificidad: 001*/
 search {
-    border: 0.1em solid var(--color-principal); /*ADVERTENCIA: el validador no comprueba las variables CSS; --color-principal está definida en estilo.css */
+    border-width: 0.1em;
+    border-style: solid;
+    border-color: var(--color-principal);
 }
 
 /*Especificidad: 002*/
