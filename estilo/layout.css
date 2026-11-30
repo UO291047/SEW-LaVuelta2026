@@ -87,10 +87,6 @@ header > button {
 
 /*Especificidad: 001*/
 search {
-    /*grid-area: buscador;
-    justify-self: end;
-    padding: 0.25em;
-    margin: 0.5em 1em 0.5em 0;*/
     border: 0.1em solid var(--color-principal);
 }
 
@@ -137,8 +133,8 @@ main > section > div {
 
 /* Tabletas */
 @media (max-width: 1024px) {
-    /*Especificidad: 001*/
-    header {
+    /*Especificidad: 001, 002*/
+    header, div:has(search) {
         flex-direction: column;
     }
 
@@ -163,7 +159,7 @@ main > section > div {
     }
 
     /*Especificidad: 003*/
-    body > search + nav {
+    body > div + nav {
         display: none;
     }
 
@@ -228,5 +224,10 @@ main > section > div {
     /*Especificidad: 003*/
     main > section > div {
         width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 640px */
+    }
+
+    /*Especificidad: 003*/
+    main > section > pre {
+        overflow-x: auto;
     }
 }

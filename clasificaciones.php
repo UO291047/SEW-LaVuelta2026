@@ -1,3 +1,11 @@
+<?php
+declare(strict_types=1);
+
+require_once 'php/controladorClasificaciones.php';
+
+$controlador = new ControladorClasificaciones();
+$contenidoMain = $controlador->obtenerContenidoMain();
+?>
 <!DOCTYPE HTML>
 
 <html lang="es">
@@ -7,7 +15,7 @@
     <title>LaVuelta2026: Clasificaciones</title>
 
     <meta name="author" content="David González" />
-    <meta name="description" content="Documento clasificaciones.html del proyecto LaVuelta2026" />
+    <meta name="description" content="Documento clasificaciones.php del proyecto LaVuelta2026" />
 
     <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
@@ -21,7 +29,7 @@
 </head>
 
 <body>
-   <!-- contenido de clasificaciones.html  -->
+   <!-- contenido de clasificaciones.php  -->
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
@@ -56,7 +64,7 @@
     </nav>
 
     <main>
-        <h2>Clasificaciones</h2>
+        <?= $contenidoMain ?>
     </main>
 
     <footer>

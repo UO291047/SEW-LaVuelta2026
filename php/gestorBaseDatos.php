@@ -19,11 +19,18 @@ class GestorBaseDatos
     /* URL base que contiene las clasificaciones para usar en el scraper */
     private string $urlBaseEtapa = "https://www.lavuelta.es/es/clasificaciones/etapa-";
 
-    /* TODO: Declaración de atributos de la clase */
+    /* Datos de conexión con el servidor de bases de datos */
+    private string $server;
+    private string $username;
+    private string $password;
+    private string $database;
 
     public function __construct()
     {
-        /* TODO: Inicialización de los atributos de la clase */
+        $this->server = "localhost";
+        $this->username = "DBUSERSEW";
+        $this->password = "DBPSWDSEW";
+        $this->database = "lavuelta2026";
     }
     
     /* Establece una conexión con el servidor de bases de datos MySQL */
@@ -51,7 +58,7 @@ class GestorBaseDatos
     /* Lee y valida el contenido de un archivo .sql ubicado en la carpeta scripts-SQL */
     private function leerScriptSQL(string $nombreScript): string
     {
-        $ruta = "scripts-SQL/" . $nombreScript;
+        $ruta = __DIR__ . "/scripts-SQL/" . $nombreScript;
 
         if (!file_exists($ruta)) {
             throw new Exception("No se encuentra el archivo '$ruta'.");
@@ -65,107 +72,468 @@ class GestorBaseDatos
         return $contenido;
     }
 
-    /* TODO: Crea la base de datos y todas sus tablas ejecutando el script SQL inicial */
-    /* Requiere control de excepciones y finally */
+    /* Ejecuta todas las sentencias de un script SQL y consume sus resultados */
+    private function ejecutarScriptSQL(mysqli $conexion, string $script): void
+    {
+        $conexion->multi_query($script);
+        do {
+            $resultado = $conexion->store_result();
+            if ($resultado instanceof mysqli_result) {
+                $resultado->free();
+            }
+        } while ($conexion->more_results() && $conexion->next_result());
+    }
+
+    /* Crea la base de datos y todas sus tablas ejecutando el script SQL inicial */
     public function crearBaseDatos(): string
     {
-        return "";
+        $conexion = null;
+        try {
+            $script = $this->leerScriptSQL("crearBD-Lavuelta2026.sql");
+            $conexion = $this->conectarServidor();
+            $this->ejecutarScriptSQL($conexion, $script);
+            return "Base de datos '{$this->database}' creada correctamente.";
+        } catch (Exception $e) {
+            return "Error al crear la base de datos: " . $e->getMessage();
+        } finally {
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO: Elimina por completo la base de datos (estructura y datos) ejecutando el script SQL de borrado */
-    /* Requiere control de excepciones y finally */
+    /* Elimina por completo la base de datos (estructura y datos) ejecutando el script SQL de borrado */
     public function borrarBaseDatos(): string
     {
-        return "";
+        $conexion = null;
+        try {
+            $script = $this->leerScriptSQL("borrarBD-Lavuelta2026.sql");
+            $conexion = $this->conectarServidor();
+            $this->ejecutarScriptSQL($conexion, $script);
+            return "Base de datos '{$this->database}' borrada correctamente.";
+        } catch (Exception $e) {
+            return "Error al borrar la base de datos: " . $e->getMessage();
+        } finally {
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
     
-    /* TODO: Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
-    /* Es necesario rereactivar las claves foráneas antes de finalizar el método */ 
-    /* Requiere control de excepciones y finally */
+    /* Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
+    /* Las claves foráneas se reactivan siempre antes de finalizar el método */
     public function inicializarBaseDatos(): string
     {
-        return "";
+        $conexion = null;
+        try {
+            $script = $this->leerScriptSQL("reinicializarBD-Lavuelta2026.sql");
+            $conexion = $this->conectarServidor();
+            $this->ejecutarScriptSQL($conexion, $script);
+            return "Base de datos '{$this->database}' reinicializada correctamente.";
+        } catch (Exception $e) {
+            return "Error al reinicializar la base de datos: " . $e->getMessage();
+        } finally {
+            if ($conexion !== null) {
+                $conexion->query("SET FOREIGN_KEY_CHECKS = 1");
+                $conexion->close();
+            }
+        }
     }
     
-    /* TODO: Carga la información de las 21 etapas de la carrera desde el archivo en formato CSV (etapas.csv) */
-    /* Requiere control de excepciones y finally */
+    /* Carga la información de las 21 etapas de la carrera desde el archivo en formato CSV (etapas.csv) */
     public function cargarCSV(): string
     {
-        return "";
+        $conexion = null;
+        $sentencia = null;
+        $archivo = false;
+        try {
+            $consulta = $this->leerScriptSQL("insertarEtapa.sql");
+            $conexion = $this->conectarBaseDatos();
+            $sentencia = $conexion->prepare($consulta);
+
+            $archivo = fopen(__DIR__ . "/etapas.csv", "r");
+            if ($archivo === false) {
+                throw new Exception("No se pudo abrir el archivo 'etapas.csv'.");
+            }
+
+            /* La primera línea contiene los nombres de las columnas */
+            fgetcsv($archivo, 0, ";", "\"", "\\");
+
+            $insertadas = 0;
+            while (($linea = fgetcsv($archivo, 0, ";", "\"", "\\")) !== false) {
+                if (count($linea) < 5) {
+                    continue;
+                }
+
+                $numero = (int) $linea[0];
+                $fecha = $linea[1];
+                $salida = $linea[2];
+                $llegada = $linea[3];
+                $kilometros = (float) str_replace("km", "", $linea[4]);
+
+                $sentencia->bind_param("isssd", $numero, $fecha, $salida, $llegada, $kilometros);
+                $sentencia->execute();
+                $insertadas++;
+            }
+
+            return "Se han cargado $insertadas etapas desde 'etapas.csv'.";
+        } catch (Exception $e) {
+            return "Error al cargar las etapas (CSV): " . $e->getMessage();
+        } finally {
+            if ($archivo !== false) {
+                fclose($archivo);
+            }
+            if ($sentencia instanceof mysqli_stmt) {
+                $sentencia->close();
+            }
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO: Carga los equipos y sus corredores desde el archivo en formato JSON (lavuelta.json) */
-    /* Requiere control de excepciones y finally */
+    /* Carga los equipos y sus corredores desde el archivo en formato JSON (lavuelta.json) */
     public function cargarJSON(): string
     {
-        return "";
+        $conexion = null;
+        $sentenciaEquipo = null;
+        $sentenciaCorredor = null;
+        try {
+            $consultaEquipo = $this->leerScriptSQL("insertarEquipo.sql");
+            $consultaCorredor = $this->leerScriptSQL("insertarCorredor.sql");
+
+            $datos = file_get_contents(__DIR__ . "/../js/lavuelta.json");
+            if ($datos === false) {
+                throw new Exception("No se pudo leer el archivo 'lavuelta.json'.");
+            }
+
+            $json = json_decode($datos);
+            if ($json === null) {
+                throw new Exception("Error en el archivo JSON 'lavuelta.json'.");
+            }
+
+            $conexion = $this->conectarBaseDatos();
+            $sentenciaEquipo = $conexion->prepare($consultaEquipo);
+            $sentenciaCorredor = $conexion->prepare($consultaCorredor);
+
+            $equipos = 0;
+            $corredores = 0;
+            foreach ($json->equipos as $indice => $equipo) {
+                $idEquipo = $indice + 1;
+                $codigoUci = $equipo->codigo_uci;
+                $nombreEquipo = $equipo->nombre;
+
+                $sentenciaEquipo->bind_param("iss", $idEquipo, $codigoUci, $nombreEquipo);
+                $sentenciaEquipo->execute();
+                $equipos++;
+
+                foreach ($equipo->corredores as $corredor) {
+                    $dorsal = (int) $corredor->dorsal;
+                    $nombre = $corredor->nombre . " " . $corredor->apellidos;
+                    $nacionalidad = $corredor->nacionalidad_codigo;
+
+                    $sentenciaCorredor->bind_param("issi", $dorsal, $nombre, $nacionalidad, $idEquipo);
+                    $sentenciaCorredor->execute();
+                    $corredores++;
+                }
+            }
+
+            return "Se han cargado $equipos equipos y $corredores corredores desde 'lavuelta.json'.";
+        } catch (Exception $e) {
+            return "Error al cargar los equipos y corredores (JSON): " . $e->getMessage();
+        } finally {
+            if ($sentenciaEquipo instanceof mysqli_stmt) {
+                $sentenciaEquipo->close();
+            }
+            if ($sentenciaCorredor instanceof mysqli_stmt) {
+                $sentenciaCorredor->close();
+            }
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO: Carga los abandonos de la carrera desde el archivo en formato XML (abandonos.xml) */
-    /* Requiere control de excepciones y finally */
+    /* Carga los abandonos de la carrera desde el archivo en formato XML (abandonos.xml) */
     public function cargarXML(): string
     {
-        return "";
+        $conexion = null;
+        $sentencia = null;
+        try {
+            $consulta = $this->leerScriptSQL("insertarAbandono.sql");
+
+            $datos = file_get_contents(__DIR__ . "/abandonos.xml");
+            if ($datos === false) {
+                throw new Exception("No se pudo leer el archivo 'abandonos.xml'.");
+            }
+
+            $xml = new SimpleXMLElement($datos);
+
+            $conexion = $this->conectarBaseDatos();
+            $sentencia = $conexion->prepare($consulta);
+
+            $abandonos = 0;
+            foreach ($xml->etapa as $etapa) {
+                $numeroEtapa = (int) $etapa["numero"];
+
+                foreach ($etapa->abandono as $abandono) {
+                    $dorsal = (int) $abandono["dorsal"];
+                    $motivo = trim((string) $abandono);
+
+                    $sentencia->bind_param("iis", $dorsal, $numeroEtapa, $motivo);
+                    $sentencia->execute();
+                    $abandonos++;
+                }
+            }
+
+            return "Se han cargado $abandonos abandonos desde 'abandonos.xml'.";
+        } catch (Exception $e) {
+            return "Error al cargar los abandonos (XML): " . $e->getMessage();
+        } finally {
+            if ($sentencia instanceof mysqli_stmt) {
+                $sentencia->close();
+            }
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO */
     /* Llama al scraper para obtener los corredores clasificados en una etapa concreta */
     /* Para la etapa 21 los datos se leen de etapa21.csv */
-    /* Requiere control de excepciones y finally en la lectura del fichero csv */
     private function descargarDatosEtapa(int $numEtapa): array
     {
         if ($numEtapa === 21) {
-            /* Lee la información de la etapa 21 desde el fichero etapa21.csv y la devuelve */
+            $archivo = false;
+            try {
+                $archivo = fopen(__DIR__ . "/etapa21.csv", "r");
+                if ($archivo === false) {
+                    throw new Exception("No se pudo abrir el archivo 'etapa21.csv'.");
+                }
+
+                /* La primera línea contiene los nombres de las columnas */
+                fgetcsv($archivo, 0, ";", "\"", "\\");
+
+                $corredores = [];
+                while (($linea = fgetcsv($archivo, 0, ";", "\"", "\\")) !== false) {
+                    if (count($linea) < 8) {
+                        continue;
+                    }
+                    $corredores[] = new Corredor($linea[0], $linea[1], $linea[2], $linea[3], $linea[4], $linea[5], $linea[6], $linea[7]);
+                }
+
+                return $corredores;
+            } catch (Exception $e) {
+                throw new Exception("Error al leer la etapa 21: " . $e->getMessage());
+            } finally {
+                if ($archivo !== false) {
+                    fclose($archivo);
+                }
+            }
         }
 
-        /* Procesa la información de la etapa desde ScraperVuelta y la devuelve */
-        
-        return [];
+        $scraper = new ScraperVuelta($this->urlBaseEtapa . $numEtapa);
+        return $scraper->procesar();
     }
     
-    /* TODO: Vacía las clasificaciones previas y carga desde la etapa 1 hasta la etapa indicada utilizando el método descargarDatosEtapa */
-    /* Se debe configurar el tiempo limite con set_time_limit para evitar el limite de tiempo de PHP para operaciones largas */
-    /* Requiere control de excepciones y finally */
+    /* Vacía las clasificaciones previas y carga desde la etapa 1 hasta la etapa indicada utilizando el método descargarDatosEtapa */
     public function obtenerClasificacionEtapas(int $etapa): string
     {
-        return "";
+        set_time_limit(600);
+
+        $conexion = null;
+        $sentencia = null;
+        try {
+            $vaciado = $this->leerScriptSQL("vaciarClasificacionEtapa.sql");
+            $consulta = $this->leerScriptSQL("insertarClasificacionEtapa.sql");
+
+            $conexion = $this->conectarBaseDatos();
+            $conexion->query($vaciado);
+            $sentencia = $conexion->prepare($consulta);
+
+            $registros = 0;
+            for ($numEtapa = 1; $numEtapa <= $etapa; $numEtapa++) {
+                foreach ($this->descargarDatosEtapa($numEtapa) as $corredor) {
+                    /* Se descartan las filas sin puesto o dorsal válidos (etapas sin clasificación publicada) */
+                    if (!ctype_digit($corredor->puesto) || !ctype_digit($corredor->dorsal) || (int) $corredor->dorsal === 0) {
+                        continue;
+                    }
+
+                    $dorsal = (int) $corredor->dorsal;
+                    $posicion = (int) $corredor->puesto;
+                    $tiempo = $this->tiempoEnSegundos($corredor->tiempo);
+                    $bonificacion = $this->tiempoEnSegundos($corredor->bonificacion);
+                    $penalizacion = $this->tiempoEnSegundos($corredor->penalizacion);
+
+                    $sentencia->bind_param("iiiiii", $numEtapa, $dorsal, $posicion, $tiempo, $bonificacion, $penalizacion);
+                    $sentencia->execute();
+                    $registros++;
+                }
+            }
+
+            return "Se han cargado las clasificaciones de las etapas 1 a $etapa ($registros registros).";
+        } catch (Exception $e) {
+            return "Error al obtener las clasificaciones de las etapas: " . $e->getMessage();
+        } finally {
+            if ($sentencia instanceof mysqli_stmt) {
+                $sentencia->close();
+            }
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
     
-    /* TODO: Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
-    /* Requiere control de excepciones y finally */
+    /* Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
     public function obtenerDatosClasificaciones(): array
     {
-        return [
-            'etapaActual' => 0,
-            'infoEtapa'   => [],
-            'etapa'       => [],
-            'general'     => [],
-            'equipos'     => []
-        ];
+        $conexion = null;
+        try {
+            $consulta = $this->leerScriptSQL("consultarUltimaEtapa.sql");
+            $conexion = $this->conectarBaseDatos();
+
+            $resultado = $conexion->query($consulta);
+            $fila = $resultado->fetch_assoc();
+            $resultado->free();
+
+            $etapaActual = (int) ($fila["ultima"] ?? 0);
+
+            if ($etapaActual === 0) {
+                return [
+                    'etapaActual' => 0,
+                    'infoEtapa'   => '',
+                    'etapa'       => [],
+                    'general'     => [],
+                    'equipos'     => []
+                ];
+            }
+
+            return [
+                'etapaActual' => $etapaActual,
+                'infoEtapa'   => $this->obtenerInfoEtapa($conexion, $etapaActual),
+                'etapa'       => $this->obtenerClasificacionEtapaIndividual($conexion, $etapaActual),
+                'general'     => $this->obtenerClasificacionGeneral($conexion, $etapaActual),
+                'equipos'     => $this->obtenerClasificacionEquipos($conexion, $etapaActual)
+            ];
+        } catch (mysqli_sql_exception $e) {
+            throw new Exception("Error al consultar la base de datos: " . $e->getMessage());
+        } finally {
+            if ($conexion !== null) {
+                $conexion->close();
+            }
+        }
     }
 
-    /* TODO: Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
+    /* Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
-        return "";
+        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarInfoEtapa.sql"));
+        $sentencia->bind_param("i", $etapa);
+        $sentencia->execute();
+
+        $resultado = $sentencia->get_result();
+        $fila = $resultado->fetch_assoc();
+        $resultado->free();
+        $sentencia->close();
+
+        if ($fila === null) {
+            return "";
+        }
+
+        $fecha = DateTime::createFromFormat("Y-m-d", $fila["fecha"]);
+        return $fila["salida"] . " > " . $fila["llegada"] . " - " . $fecha->format("d/m/Y");
     }
 
-    /* TODO: Clasificación individual de una etapa concreta */
+    /* Clasificación individual de una etapa concreta */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
-        return [];
+        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapa.sql"));
+        $sentencia->bind_param("i", $etapa);
+        $sentencia->execute();
+
+        $resultado = $sentencia->get_result();
+        $clasificacion = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $clasificacion[] = [
+                'posicion'     => $fila["posicion"],
+                'dorsal'       => $fila["dorsal"],
+                'ciclista'     => $fila["ciclista"],
+                'nacionalidad' => $fila["nacionalidad"],
+                'equipo'       => $fila["equipo"],
+                'tiempo'       => $fila["tiempo"]
+            ];
+        }
+        $resultado->free();
+        $sentencia->close();
+
+        return $clasificacion;
     }
 
-    /* TODO: Clasificación general individual acumulada hasta $hastaEtapa */
+    /* Clasificación general individual acumulada hasta $hastaEtapa */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
-        return [];
+        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionGeneral.sql"));
+        $sentencia->bind_param("ii", $hastaEtapa, $hastaEtapa);
+        $sentencia->execute();
+
+        $resultado = $sentencia->get_result();
+        $clasificacion = [];
+        $posicion = 1;
+        while ($fila = $resultado->fetch_assoc()) {
+            $clasificacion[] = [
+                'posicion'     => $posicion++,
+                'dorsal'       => $fila["dorsal"],
+                'ciclista'     => $fila["ciclista"],
+                'nacionalidad' => $fila["nacionalidad"],
+                'equipo'       => $fila["equipo"],
+                'tiempo'       => $fila["tiempo_total"]
+            ];
+        }
+        $resultado->free();
+        $sentencia->close();
+
+        return $clasificacion;
     }
 
-    /* TODO: Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
+    /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
-        return [];
+        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEquipos.sql"));
+        $sentencia->bind_param("i", $hastaEtapa);
+        $sentencia->execute();
+
+        /* Agrupación de los tiempos por etapa y equipo (vienen ordenados de menor a mayor) */
+        $resultado = $sentencia->get_result();
+        $tiemposEtapa = [];
+        $equipos = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $tiemposEtapa[$fila["etapa"]][$fila["id_equipo"]][] = $fila["tiempo_segundos"];
+            $equipos[$fila["id_equipo"]] = ['codigo_uci' => $fila["codigo_uci"], 'equipo' => $fila["equipo"]];
+        }
+        $resultado->free();
+        $sentencia->close();
+
+        /* Suma de los 3 mejores tiempos de cada equipo en cada etapa */
+        $totales = [];
+        foreach ($tiemposEtapa as $tiemposEquipos) {
+            foreach ($tiemposEquipos as $idEquipo => $tiempos) {
+                $totales[$idEquipo] = ($totales[$idEquipo] ?? 0) + array_sum(array_slice($tiempos, 0, 3));
+            }
+        }
+        asort($totales);
+
+        $clasificacion = [];
+        $posicion = 1;
+        foreach ($totales as $idEquipo => $segundos) {
+            $clasificacion[] = [
+                'posicion'   => $posicion++,
+                'codigo_uci' => $equipos[$idEquipo]['codigo_uci'],
+                'equipo'     => $equipos[$idEquipo]['equipo'],
+                'tiempo'     => sprintf("%02d:%02d:%02d", intdiv($segundos, 3600), intdiv($segundos % 3600, 60), $segundos % 60)
+            ];
+        }
+
+        return $clasificacion;
     }
 
 

@@ -52,8 +52,8 @@ header a, footer a {
     text-decoration-line: none;
 }
 
-/*Especificidad: 010*/
-[aria-current="page"] {
+/*Especificidad: 011*/
+header [aria-current="page"] {
     color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de header --color-principal */
 }
 
