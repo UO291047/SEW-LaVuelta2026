@@ -32,6 +32,7 @@ section:has(video) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 1em;
 }
 
 /*Especificidad: 003*/
@@ -55,7 +56,7 @@ body {
     grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas:
         "cabecera"
-        "buscador"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
@@ -86,15 +87,24 @@ header > button {
 
 /*Especificidad: 001*/
 search {
-    grid-area: buscador;
+    /*grid-area: buscador;
     justify-self: end;
     padding: 0.25em;
-    margin: 0.5em 1em 0.5em 0;
+    margin: 0.5em 1em 0.5em 0;*/
     border: 0.1em solid var(--color-principal);
 }
 
+/*Especificidad: 002*/
+div:has(search) {
+    grid-area: herramientas;
+    display: flex; 
+    justify-self: end; 
+    padding: 0.25em;
+    margin: 0.5em 1em 0.5em 0;
+}
+
 /*Especificidad: 003*/
-body > search + nav {
+body > div + nav {
     grid-area: migas;
     padding: 1em 1em;
 }

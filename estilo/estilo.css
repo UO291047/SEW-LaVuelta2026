@@ -58,7 +58,7 @@ header a, footer a {
 }
 
 /* Especificidad: 003*/
-search + nav > ol { 
+div + nav > ol { 
     font-size: 0.8em;
     list-style: none;
     margin: 0;
@@ -66,12 +66,12 @@ search + nav > ol {
 }
 
 /*Especificidad: 004*/
-search + nav > ol > li {
+div + nav > ol > li {
     display: inline;
 }
 
 /*Especificidad: 014*/
-search + nav > ol > li:last-child {
+div + nav > ol > li:last-child {
     font-weight: bold;
 }
 
