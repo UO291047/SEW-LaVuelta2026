@@ -1,9 +1,11 @@
 <?php
+//Declarar el uso estricto de tipos
 declare(strict_types=1);
-
+//Cargar controladorAdmin.php
 require_once 'controladorAdmin.php';
-
+//Crear instancia de la clase ControladorAdmin
 $controlador = new ControladorAdmin();
+//Invocar al metodo para obtener el contenido completo que se incorpora a <main> de Admin
 $contenidoMain = $controlador->obtenerContenidoMain();
 ?>
 <!DOCTYPE HTML>
