@@ -140,7 +140,6 @@
             <distanciaSalida unidades="km">18.1</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Polop</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.131854</longitud>
                 <latitud unidades="decimales de grados">38.625010</latitud>
@@ -158,7 +157,6 @@
             <distanciaSalida unidades="km">24.3</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Bolulla</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.110968</longitud>
                 <latitud unidades="decimales de grados">38.676353</latitud>
@@ -167,7 +165,6 @@
             <distanciaSalida unidades="km">29.5</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Coll de Rates</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.059602</longitud>
                 <latitud unidades="decimales de grados">38.723590</latitud>
@@ -176,7 +173,6 @@
             <distanciaSalida unidades="km">43.6</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Parcent</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.070300</longitud>
                 <latitud unidades="decimales de grados">38.746550</latitud>
@@ -194,7 +190,6 @@
             <distanciaSalida unidades="km">55.5</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Sagra</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.067543</longitud>
                 <latitud unidades="decimales de grados">38.817566</latitud>
@@ -212,7 +207,6 @@
             <distanciaSalida unidades="km">66.7</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Alcalá de la Jovada</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.251748</longitud>
                 <latitud unidades="decimales de grados">38.796087</latitud>
@@ -221,7 +215,6 @@
             <distanciaSalida unidades="km">83.7</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Beniaia</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.269471</longitud>
                 <latitud unidades="decimales de grados">38.777216</latitud>
@@ -230,7 +223,6 @@
             <distanciaSalida unidades="km">88.2</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Tollos</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.272773</longitud>
                 <latitud unidades="decimales de grados">38.753338</latitud>
@@ -239,7 +231,6 @@
             <distanciaSalida unidades="km">92.7</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Fageca</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.271090</longitud>
                 <latitud unidades="decimales de grados">38.735777</latitud>
@@ -248,7 +239,6 @@
             <distanciaSalida unidades="km">95.4</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Quatretondeta</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.313692</longitud>
                 <latitud unidades="decimales de grados">38.724421</latitud>
@@ -266,7 +256,6 @@
             <distanciaSalida unidades="km">106.0</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Benasau</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.344613</longitud>
                 <latitud unidades="decimales de grados">38.690370</latitud>
@@ -275,7 +264,6 @@
             <distanciaSalida unidades="km">113.2</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Alcoleja</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.331509</longitud>
                 <latitud unidades="decimales de grados">38.676008</latitud>
@@ -284,7 +272,6 @@
             <distanciaSalida unidades="km">116.4</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Penáguila</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.359902</longitud>
                 <latitud unidades="decimales de grados">38.678763</latitud>
@@ -328,7 +315,6 @@
             <distanciaSalida unidades="km">175.0</distanciaSalida>
         </puntoAnonimo>
         <puntoAnonimo>
-            <nombre>Cruce hacia el Alto de Aitana</nombre>
             <coords>
                 <longitud unidades="decimales de grados">-0.324806</longitud>
                 <latitud unidades="decimales de grados">38.650119</latitud>

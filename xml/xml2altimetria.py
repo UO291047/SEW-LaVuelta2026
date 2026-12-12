@@ -8,18 +8,14 @@ del archivo etapaEsquema.xml, usando expresiones XPath.
 El gráfico sigue el formato de la altimetría del libro de ruta de La Vuelta:
 polilínea cerrada rellena de rojo, escala horizontal en km, escala vertical en
 metros, nombres de la salida, la meta, los hitos (con su icono) y los puntos
-anónimos con nombre que aparecen en el libro de ruta, y el desnivel positivo al pie.
+anónimos con nombre (en el XML solo tienen nombre los que aparecen en la
+altimetría del libro de ruta), y el desnivel positivo al pie.
 
 @version 2.0 12/Diciembre/2026
 @author: David González González
 """
 
 import xml.etree.ElementTree as ET
-
-# Puntos anónimos cuyo nombre aparece en la altimetría de la etapa 9 del libro de ruta
-LOCALIDADES_LIBRO_RUTA = ("Finestrat", "La Nucia", "Callosa d'en Sarrià", "Orba", "Pego",
-                          "Gorga", "La Torre de les Maçanes", "Relleu", "Sella")
-
 
 class Etapa:
     """Lectura de los datos de la etapa con expresiones XPath"""
@@ -57,8 +53,7 @@ class Etapa:
         for hito in self.raiz.findall("./uo:hitos/uo:hito", self.ns):
             lista.append(self.punto(hito, self.valor_hijo(hito, "nombre"), self.icono(hito)))
         for anonimo in self.raiz.findall("./uo:puntosAnonimos/uo:puntoAnonimo", self.ns):
-            nombre = self.valor_hijo(anonimo, "nombre")
-            lista.append(self.punto(anonimo, nombre if nombre in LOCALIDADES_LIBRO_RUTA else "", ""))
+            lista.append(self.punto(anonimo, self.valor_hijo(anonimo, "nombre"), ""))
         lista.append(meta)
 
         return sorted(lista, key=lambda p: p[0])

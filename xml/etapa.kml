@@ -81,7 +81,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Polop</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -103,7 +103,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Bolulla</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -125,7 +125,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Coll de Rates</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -136,7 +136,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Parcent</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -158,7 +158,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Sagra</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -191,7 +191,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Alcalá de la Jovada</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -202,7 +202,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Beniaia</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -224,7 +224,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Tollos</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -235,7 +235,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Fageca</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -246,7 +246,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Quatretondeta</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -268,7 +268,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Benasau</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -279,7 +279,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Alcoleja</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -301,7 +301,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Penáguila</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
@@ -378,7 +378,7 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Cruce hacia el Alto de Aitana</name>
+      <name />
       <Style>
         <IconStyle>
           <color>ff00ffff</color>
