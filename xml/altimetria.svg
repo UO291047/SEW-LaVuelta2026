@@ -1,12 +1,76 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1000 640" width="640" height="409.6">
-  <polyline points="10.0,395.5 25.5,355.2 100.5,360.8 112.5,369.0 131.5,362.8 157.5,368.8 193.5,271.5 228.0,265.2 261.5,352.8 287.5,383.8 309.5,384.0 343.5,398.0 379.5,261.5 428.5,262.8 451.0,251.0 463.5,212.8 473.5,237.5 487.0,226.2 515.0,262.0 540.0,283.8 576.0,247.2 592.0,235.8 619.0,163.2 658.0,246.8 683.0,239.2 709.5,166.8 730.0,223.8 804.0,307.5 855.0,322.2 885.0,253.0 914.0,164.0 930.0,100.2 947.0,34.2 947.0,34.2 947.0,420 10,420 10.0,395.5" style="fill:white;stroke:red;stroke-width:4" />
-  <text x="10.0" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">La Vila Joiosa-Villajoyosa</text>
-  <text x="193.5" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Puerto de Tárbena</text>
-  <text x="379.5" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Puerto de El Miserat</text>
-  <text x="463.5" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Puerto de Tollos</text>
-  <text x="619.0" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Puerto de Tudons</text>
-  <text x="683.0" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Benifallim</text>
-  <text x="709.5" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Puerto de Benifallim</text>
-  <text x="947.0" y="425" style="writing-mode: tb; glyph-orientation-vertical: 0;">Alto de Aitana-Costa Blanca</text>
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1000 700" width="640" height="448">
+  <polyline points="70.0,415.5 84.9,375.2 156.9,380.8 168.4,389.0 186.6,382.8 211.6,388.8 246.2,291.5 279.3,285.2 311.4,372.8 336.4,403.8 357.5,404.0 390.2,418.0 424.7,281.5 471.8,282.8 493.4,271.0 505.4,232.8 515.0,257.5 527.9,246.2 554.8,282.0 578.8,303.8 613.4,267.2 628.7,255.8 654.6,183.2 692.1,266.8 716.1,259.2 741.5,186.8 761.2,243.8 832.2,327.5 881.2,342.2 910.0,273.0 937.8,184.0 953.2,120.2 969.5,54.2 969.5,54.2 969.5,440 70,440 70.0,415.5" style="fill:red;stroke:darkred;stroke-width:2" />
+  <line x1="70" y1="40.0" x2="70" y2="440" style="stroke:black;stroke-width:1" />
+  <line x1="65" y1="440.0" x2="70" y2="440.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="444.0" style="font-size:12px;text-anchor:end">0</text>
+  <line x1="65" y1="390.0" x2="70" y2="390.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="394.0" style="font-size:12px;text-anchor:end">200</text>
+  <line x1="65" y1="340.0" x2="70" y2="340.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="344.0" style="font-size:12px;text-anchor:end">400</text>
+  <line x1="65" y1="290.0" x2="70" y2="290.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="294.0" style="font-size:12px;text-anchor:end">600</text>
+  <line x1="65" y1="240.0" x2="70" y2="240.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="244.0" style="font-size:12px;text-anchor:end">800</text>
+  <line x1="65" y1="190.0" x2="70" y2="190.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="194.0" style="font-size:12px;text-anchor:end">1000</text>
+  <line x1="65" y1="140.0" x2="70" y2="140.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="144.0" style="font-size:12px;text-anchor:end">1200</text>
+  <line x1="65" y1="90.0" x2="70" y2="90.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="94.0" style="font-size:12px;text-anchor:end">1400</text>
+  <line x1="65" y1="40.0" x2="70" y2="40.0" style="stroke:black;stroke-width:1" />
+  <text x="62" y="44.0" style="font-size:12px;text-anchor:end">1600 m</text>
+  <line x1="70" y1="440" x2="969.5" y2="440" style="stroke:black;stroke-width:1" />
+  <line x1="70.0" y1="440" x2="70.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="70.0" y="458" style="font-size:12px;text-anchor:middle">0</text>
+  <line x1="166.0" y1="440" x2="166.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="166.0" y="458" style="font-size:12px;text-anchor:middle">20</text>
+  <line x1="262.0" y1="440" x2="262.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="262.0" y="458" style="font-size:12px;text-anchor:middle">40</text>
+  <line x1="358.0" y1="440" x2="358.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="358.0" y="458" style="font-size:12px;text-anchor:middle">60</text>
+  <line x1="454.0" y1="440" x2="454.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="454.0" y="458" style="font-size:12px;text-anchor:middle">80</text>
+  <line x1="550.0" y1="440" x2="550.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="550.0" y="458" style="font-size:12px;text-anchor:middle">100</text>
+  <line x1="646.0" y1="440" x2="646.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="646.0" y="458" style="font-size:12px;text-anchor:middle">120</text>
+  <line x1="742.0" y1="440" x2="742.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="742.0" y="458" style="font-size:12px;text-anchor:middle">140</text>
+  <line x1="838.0" y1="440" x2="838.0" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="838.0" y="458" style="font-size:12px;text-anchor:middle">160</text>
+  <line x1="969.5" y1="440" x2="969.5" y2="445" style="stroke:black;stroke-width:1" />
+  <text x="969.5" y="458" style="font-size:12px;text-anchor:middle">187.4 km</text>
+  <rect x="238.2" y="269.5" width="16" height="16" style="fill:darkred" />
+  <text x="246.2" y="282.5" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">2</text>
+  <rect x="416.7" y="259.5" width="16" height="16" style="fill:darkred" />
+  <text x="424.7" y="272.5" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">1</text>
+  <rect x="497.4" y="210.8" width="16" height="16" style="fill:darkred" />
+  <text x="505.4" y="223.8" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">3</text>
+  <rect x="646.6" y="161.2" width="16" height="16" style="fill:darkred" />
+  <text x="654.6" y="174.2" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">2</text>
+  <rect x="705.1" y="237.2" width="22" height="16" style="fill:green" />
+  <text x="716.1" y="250.2" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">SP</text>
+  <rect x="733.5" y="164.8" width="16" height="16" style="fill:darkred" />
+  <text x="741.5" y="177.8" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">2</text>
+  <rect x="961.5" y="32.2" width="16" height="16" style="fill:darkred" />
+  <text x="969.5" y="45.2" style="fill:white;font-size:12px;font-weight:bold;text-anchor:middle">1</text>
+  <text x="70.0" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">La Vila Joiosa-Villajoyosa</text>
+  <text x="84.9" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Finestrat</text>
+  <text x="156.9" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">La Nucia</text>
+  <text x="186.6" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Callosa d'en Sarrià</text>
+  <text x="246.2" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Puerto de Tárbena</text>
+  <text x="336.4" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Orba</text>
+  <text x="390.2" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Pego</text>
+  <text x="424.7" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Puerto de El Miserat</text>
+  <text x="505.4" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Puerto de Tollos</text>
+  <text x="578.8" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Gorga</text>
+  <text x="654.6" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Puerto de Tudons</text>
+  <text x="716.1" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Benifallim</text>
+  <text x="741.5" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Puerto de Benifallim</text>
+  <text x="761.2" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">La Torre de les Maçanes</text>
+  <text x="832.2" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Relleu</text>
+  <text x="881.2" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Sella</text>
+  <text x="969.5" y="470" style="writing-mode: tb; glyph-orientation-vertical: 0; font-size:12px">Alto de Aitana-Costa Blanca</text>
+  <text x="500.0" y="680" style="font-size:18px;font-weight:bold;text-anchor:middle">Desnivel positivo: 5166 m</text>
 </svg>
