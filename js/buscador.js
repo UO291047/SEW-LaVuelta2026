@@ -41,6 +41,16 @@ class Buscador{
                     return marca;
                 }));
             });
+
+            this.mostrar_primer_resultado();
+        }
+    }
+
+    mostrar_primer_resultado(){
+        const visibles = [...document.querySelectorAll("mark")].filter(marca => marca.getClientRects().length > 0);
+
+        if (visibles.length > 0) {
+            visibles[0].scrollIntoView({ block: "center" });
         }
     }
 
